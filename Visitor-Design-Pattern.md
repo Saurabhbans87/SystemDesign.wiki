@@ -7,7 +7,7 @@ The Visitor Design Pattern allows you to define new operations on a set of objec
 * Concrete Elements: Implements the accept method, passing itself to the visitor, allowing the visitor to perform operations on it.
 
 Let’s say we’re creating a report for different types of employees in a company, like Managers and Developers. We want to generate reports for each, but the format or specifics of the report can vary. The Visitor Pattern lets us easily add new report types without modifying the Employee
-
+```java
     // Step 1: Define the Visitor Interface
     interface Visitor {
       void visit(Manager manager);
@@ -79,6 +79,7 @@ Let’s say we’re creating a report for different types of employees in a comp
         developer.accept(reportVisitor); // Generate report for Developer
       }
     }
+```
 ## Another Simple Example in Java: Shopping Cart
 Imagine a shopping cart with different types of items (like Book and Electronics). We want to calculate the total price, applying different rules based on the item type (e.g., discount for books, tax for electronics). Using the Visitor Pattern, we can calculate prices without modifying each item class directly.
 
