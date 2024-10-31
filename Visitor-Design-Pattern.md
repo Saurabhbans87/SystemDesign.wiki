@@ -82,7 +82,7 @@ Let’s say we’re creating a report for different types of employees in a comp
 ```
 ## Another Simple Example in Java: Shopping Cart
 Imagine a shopping cart with different types of items (like Book and Electronics). We want to calculate the total price, applying different rules based on the item type (e.g., discount for books, tax for electronics). Using the Visitor Pattern, we can calculate prices without modifying each item class directly.
-
+```java
     // Visitor Interface
     interface ShoppingCartVisitor {
       int visit(Book book);
@@ -149,7 +149,7 @@ Imagine a shopping cart with different types of items (like Book and Electronics
         System.out.println("Total Cart Price: " + total);
      }
     }
-
+```
 ## Explanation
 * Visitor Interface (Visitor): Defines operations for each element type (i.e., visit(Manager) and visit(Developer)).
 * Concrete Visitor (ReportVisitor): Implements the operations for each type of employee, providing specific report generation logic for each type.
