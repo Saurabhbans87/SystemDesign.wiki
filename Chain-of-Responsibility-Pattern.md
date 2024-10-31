@@ -13,7 +13,7 @@ Imagine you’re creating a logging system where:
 * Concrete Handlers: Each handler (e.g., InfoLogger, DebugLogger, ErrorLogger) will implement the handler interface.
 # Step 3: Define the Code Step-by-Step
 ### 1. Create a Request Class (LogRequest)
-
+```java
     public class LogRequest {
      private String message;
      private LogLevel level;
@@ -31,18 +31,20 @@ Imagine you’re creating a logging system where:
      return level;
      }
     }
-
+```
 Here, LogRequest holds the log message and its level.
 ### 2. Define the Enum for Log Levels
+```java
     public enum LogLevel {
        INFO, DEBUG, ERROR
     }
+```
 ### 3. Create the Logger (Handler) Interface
 The interface for each handler will have:
 
  A setNext() method to link to the next handler.
   A logMessage() method to process the request or pass it on.
-
+```java
     public abstract class Logger {
     protected Logger nextLogger;
 
@@ -61,9 +63,10 @@ The interface for each handler will have:
     protected abstract boolean canHandle(LogRequest request);
     protected abstract void logMessage(String message);
     }
+```
 ### 4. Implement Concrete Loggers (Handlers)
 Each handler checks if it can handle a specific log level. If it can’t, it passes the request to the next handler.
-
+```java
     public class InfoLogger extends Logger {
     @Override
     protected boolean canHandle(LogRequest request) {
@@ -99,9 +102,10 @@ Each handler checks if it can handle a specific log level. If it can’t, it pas
         System.out.println("ERROR Logger: " + message);
     }
     }
+```
 ### 5. Set Up the Chain
 Now, create instances of each handler and link them.
-
+```java
     public class Main {
     public static void main(String[] args) {
         Logger infoLogger = new InfoLogger();
@@ -122,6 +126,6 @@ Now, create instances of each handler and link them.
         infoLogger.handleRequest(request3);
         }
      }
-
+```
 
 
