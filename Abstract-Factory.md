@@ -135,3 +135,142 @@ Riding electric bike smoothly...
 * Simplified Structure: This example is straightforward, with only two products (Car and Bike) and two variants, making it easy to understand.
 # Summary
 This example illustrates a simplified use of the Abstract Factory Pattern for a vehicle manufacturing system. By using abstract factories for Electric and Petrol variants, the system provides flexibility and consistency in producing different types of vehicles. This pattern makes it easy to expand if new vehicle types or variants are added, without changing existing code.
+
+# Cab Booking System
+In this scenario, we’ll create an interface to book different types of cabs (like Sedan, SUV, etc.) across different service providers (such as Uber and Lyft).
+
+The Abstract Factory Pattern will help in creating different types of cabs specific to each service provider, making it easy to add or update cab types without affecting other parts of the system.
+
+## Example: Cab Booking System
+### Scenario Requirements
+Our Cab Booking System needs to support:
+
+* Two service providers: Uber and Lyft.
+* Two types of cabs under each provider: Sedan and SUV.
+
+Each cab type has a book method that will confirm a cab booking for the selected type and provider.
+
+### Solution: Using the Abstract Factory Pattern
+* Two Service Providers: Uber and Lyft
+* Two Types of Cabs for Each Provider: Sedan and SUV
+
+## Step-by-Step Implementation
+### Step 1: Define Abstract Product Interfaces
+Define interfaces for each cab type: Sedan and SUV. Each provider will implement its version of these interfaces.
+```java
+// Sedan interface
+public interface Sedan {
+    void book();
+}
+
+// SUV interface
+public interface SUV {
+    void book();
+}
+```
+### Step 2: Create Concrete Product Classes for Each Provider
+Now, create concrete classes for each cab type for each provider.
+```java
+// Uber Sedan implementation
+public class UberSedan implements Sedan {
+    @Override
+    public void book() {
+        System.out.println("Booking an Uber Sedan...");
+    }
+}
+
+// Uber SUV implementation
+public class UberSUV implements SUV {
+    @Override
+    public void book() {
+        System.out.println("Booking an Uber SUV...");
+    }
+}
+
+// Lyft Sedan implementation
+public class LyftSedan implements Sedan {
+    @Override
+    public void book() {
+        System.out.println("Booking a Lyft Sedan...");
+    }
+}
+
+// Lyft SUV implementation
+public class LyftSUV implements SUV {
+    @Override
+    public void book() {
+        System.out.println("Booking a Lyft SUV...");
+    }
+```
+Each class represents a specific cab type provided by either Uber or Lyft.
+### Step 3: Define the Abstract Factory Interface
+Now, create an abstract factory interface CabBookingFactory with methods to create a Sedan and an SUV. Each service provider will have its own factory that implements this interface.
+```java
+public interface CabBookingFactory {
+    Sedan createSedan();
+    SUV createSUV();
+}
+```
+### Step 4: Create Concrete Factory Classes for Each Provider
+Each provider (Uber and Lyft) will have its own factory class that creates the appropriate cab types.
+```java
+// Factory for Uber cabs
+public class UberFactory implements CabBookingFactory {
+    @Override
+    public Sedan createSedan() {
+        return new UberSedan();
+    }
+
+    @Override
+    public SUV createSUV() {
+        return new UberSUV();
+    }
+}
+
+// Factory for Lyft cabs
+public class LyftFactory implements CabBookingFactory {
+    @Override
+    public Sedan createSedan() {
+        return new LyftSedan();
+    }
+
+    @Override
+    public SUV createSUV() {
+        return new LyftSUV();
+    }
+}
+```
+### Step 5: Using the Abstract Factory in Client Code
+The client code can use CabBookingFactory to create and book a cab without knowing the specific implementation details.
+```java
+public class Main {
+    public static void main(String[] args) {
+        // Choose the provider (Uber or Lyft)
+        CabBookingFactory factory = getFactory("UBER");
+
+        // Book a Sedan and an SUV
+        Sedan sedan = factory.createSedan();
+        SUV suv = factory.createSUV();
+
+        sedan.book();     // Output: Booking an Uber Sedan...
+        suv.book();       // Output: Booking an Uber SUV...
+    }
+
+    // Method to choose the appropriate factory based on provider
+    public static CabBookingFactory getFactory(String provider) {
+        if ("UBER".equalsIgnoreCase(provider)) {
+            return new UberFactory();
+        } else if ("LYFT".equalsIgnoreCase(provider)) {
+            return new LyftFactory();
+        }
+        throw new IllegalArgumentException("Unknown provider: " + provider);
+    }
+}
+```
+### Output:
+```console
+Booking an Uber Sedan...
+Booking an Uber SUV...
+```
+# Summary
+This Cab Booking System example demonstrates a basic use of the Abstract Factory Pattern to handle different cab types from various providers. The pattern makes it easy to manage product families (cab types and providers) while keeping the client code simple and maintainable.
