@@ -185,3 +185,7 @@ public class Main {
     }
 }
 ```
+### Explanation
+* Decoupling of Payment Creation: The factory encapsulates the payment creation logic, allowing the client to request a payment type without knowing the concrete class.
+* Flexibility to Add New Payment Types: If a new payment method (like GooglePay) needs to be added, we only need to add a new class for it and update the factory method in PaymentFactory.
+* Error Handling: The factory can throw an exception for unknown payment types, ensuring that only supported payment types are processed.
