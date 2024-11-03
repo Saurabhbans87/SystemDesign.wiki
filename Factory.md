@@ -87,3 +87,101 @@ This is a Personal Loan with an interest rate of 10%.
 * Client Code: The client uses the factory to create various financial products without needing to know the details of their creation.
 ### Summary
 The Factory Pattern is a powerful way to manage object creation, allowing for flexibility and maintainability. By using a factory, you can easily extend your application by adding new product types without modifying existing code, adhering to the Open/Closed Principle of software design.
+
+
+# E-Commerce Payment Processing System
+### Scenario Requirements
+You’re designing a payment processing system for an e-commerce platform. The platform allows customers to make payments using various methods such as:
+
+* Credit Card
+* PayPal
+* Bank Transfer
+* Cryptocurrency
+
+Each payment method has unique processing steps, fees, and validation requirements. For example:
+
+* Credit Card payments need to verify card information and run security checks.
+* PayPal payments require API integration with PayPal’s services.
+* Bank Transfer requires bank-specific handling.
+* Cryptocurrency payments may need wallet verification and validation.
+* The goal is to design a system that:
+
+### Supports Multiple Payment Types.
+* Is Extensible: Easily adds new payment methods without changing the client code.
+* Is Flexible and Decoupled: Client code should interact only with a common payment interface, not with specific payment implementations.
+
+```java
+public interface Payment {
+    void processPayment(double amount);
+}
+
+// Concrete payment method for Credit Card
+public class CreditCardPayment implements Payment {
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing credit card payment of $" + amount);
+        // Specific credit card payment logic (e.g., validate card details)
+    }
+}
+
+// Concrete payment method for PayPal
+public class PayPalPayment implements Payment {
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing PayPal payment of $" + amount);
+        // Specific PayPal payment logic (e.g., API call to PayPal)
+    }
+}
+
+// Concrete payment method for Bank Transfer
+public class BankTransferPayment implements Payment {
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing bank transfer payment of $" + amount);
+        // Specific bank transfer logic (e.g., validate bank account)
+    }
+}
+
+// Concrete payment method for Cryptocurrency
+public class CryptoPayment implements Payment {
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing cryptocurrency payment of $" + amount);
+        // Specific cryptocurrency payment logic (e.g., verify wallet)
+    }
+}
+
+public class PaymentFactory {
+    public static Payment createPayment(String paymentType) {
+        if (paymentType == null || paymentType.isEmpty()) {
+            return null;
+        }
+        switch (paymentType.toUpperCase()) {
+            case "CREDITCARD":
+                return new CreditCardPayment();
+            case "PAYPAL":
+                return new PayPalPayment();
+            case "BANKTRANSFER":
+                return new BankTransferPayment();
+            case "CRYPTO":
+                return new CryptoPayment();
+            default:
+                throw new IllegalArgumentException("Unknown payment type: " + paymentType);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Example usage
+        Payment payment1 = PaymentFactory.createPayment("CREDITCARD");
+        payment1.processPayment(150.75); // Output: Processing credit card payment of $150.75
+
+        Payment payment2 = PaymentFactory.createPayment("PAYPAL");
+        payment2.processPayment(200.00); // Output: Processing PayPal payment of $200.00
+
+        Payment payment3 = PaymentFactory.createPayment("CRYPTO");
+        payment3.processPayment(300.50); // Output: Processing cryptocurrency payment of $300.50
+    }
+}
+```
