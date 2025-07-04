@@ -127,5 +127,24 @@ Now, create instances of each handler and link them.
         }
      }
 ```
+### 6. Design Questions
+1. Design a Logging System
+Different logging levels: INFO, DEBUG, ERROR. Each log level handler should decide whether to handle the message or pass it on.
 
+2. Design an ATM Withdrawal System
+Design a system where an ATM has multiple currency handlers (₹2000, ₹500, ₹100). A request to withdraw ₹3700 should be handled by passing it down the chain until all denominations are used.
+
+3. Design a Support Ticket System
+Implement a help desk where:
+
+Level 1 support handles simple issues.
+Level 2 handles more complex ones.
+Level 3 (manager) handles the most complex.
+
+4. Build a Request Validator Chain
+You are given a web request. Implement a validation chain:
+
+AuthValidator
+RateLimitValidator
+PayloadValidator
 
